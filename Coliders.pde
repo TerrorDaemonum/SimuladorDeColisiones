@@ -15,3 +15,10 @@ boolean checkCollisionRect(Ball a, Ball b) {
   return (abs(a.x - b.x) * 2 < (a.r*2 + b.r*2)) &&
          (abs(a.y - b.y) * 2 < (a.r*2 + b.r*2));
 }
+// *** COLIDER PUNTO EN CIRCULO ***
+// El colisionador punto-en-círculo (pointInCircle) devuelve un valor booleano (true o false) 
+//que indica si un punto dado está dentro o fuera de un círculo.
+
+boolean pointInCircle(float px, float py, Ball b) {
+  return dist(px, py, b.x, b.y) <= b.r;
+}
