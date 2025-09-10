@@ -1,11 +1,11 @@
 Ball ball1, ball2;
 ArrayList<Particle> particles;
 boolean exploded = false;
+int modoColision = 1; // 1 = circular, 2 = rectangular
 
 void setup() {
   size(900, 600);
-  ball1 = new Ball(200, height/2, 40, color(255, 255, 0), 3, 0);
-  ball2 = new Ball(width-200, height/2, 40, color(0, 0, 255), -3, 0);
+  iniciarBolasColisionCircular();
   particles = new ArrayList<Particle>();
 }
 
@@ -18,8 +18,14 @@ void draw() {
     ball1.display();
     ball2.display();
 
-    // *** COLLIDER CIRCULAR ***
-    if (checkCollision(ball1, ball2)) {
+    boolean colision = false;
+    if (modoColision == 1) {
+      colision = checkCollision(ball1, ball2); // circular
+    } else if (modoColision == 2) {
+      colision = checkCollisionRect(ball1, ball2); // rectangular
+    }
+
+    if (colision) {
       exploded = true;
       createParticles((ball1.x + ball2.x)/2, (ball1.y + ball2.y)/2, ball1.c);
       createParticles((ball1.x + ball2.x)/2, (ball1.y + ball2.y)/2, ball2.c);
@@ -40,4 +46,33 @@ void createParticles(float x, float y, color c) {
   for (int i = 0; i < 30; i++) {
     particles.add(new Particle(x, y, c));
   }
+}
+
+void keyPressed() {
+  if (key == '1') {
+    modoColision = 1;
+    println("Modo de colisión: CIRCULAR");
+    iniciarBolasColisionCircular();
+    resetSimulacion();
+  } else if (key == '2') {
+    modoColision = 2;
+    println("Modo de colisión: RECTANGULAR");
+    iniciarBolasColisionRectangular();
+    resetSimulacion();
+  }
+}
+
+void resetSimulacion() {
+  exploded = false;
+  particles.clear();
+}
+
+void iniciarBolasColisionCircular() {
+  ball1 = new Ball(200, height/2, 40, color(255, 255, 0), 3, 0); // amarillo
+  ball2 = new Ball(width-200, height/2, 40, color(0, 0, 255), -3, 0); // azul
+}
+
+void iniciarBolasColisionRectangular() {
+  ball1 = new Ball(200, height/2, 40, color(255, 0, 0), 3, 0); // rojo
+  ball2 = new Ball(width-200, height/2, 40, color(0, 255, 0), -3, 0); // verde
 }

@@ -8,3 +8,10 @@ boolean checkCollision(Ball a, Ball b) {
 - Colisionador circular basado en la distanciantre centros (dist) y la suma de radios.
 - El momento de la colisión se detecta una sola vez y dispara la creación de partículas.
 */
+
+// *** COLLIDER RECTANGULAR (AABB) ***
+// Devuelve true si las proyecciones en X e Y se solapan
+boolean checkCollisionRect(Ball a, Ball b) {
+  return (abs(a.x - b.x) * 2 < (a.r*2 + b.r*2)) &&
+         (abs(a.y - b.y) * 2 < (a.r*2 + b.r*2));
+}
