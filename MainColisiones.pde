@@ -1,7 +1,7 @@
 Ball ball1, ball2;
 ArrayList<Particle> particles;
 boolean exploded = false;
-int modoColision = 1; // 1 = circular, 2 = rectangular, 3 = punto-en-círculo
+int modoColision = 1; // 1 = circular, 2 = rectangular, 3 =  punto-en-círculo
 
 void setup() {
   size(900, 600);
